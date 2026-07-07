@@ -1,0 +1,772 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Vitta Horta - Sistema Operacional Integrado</title>
+    
+    <!-- Google Fonts: Plus Jakarta Sans & Outfit -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;500;600;700;800&family=Plus+Jakarta+Sans:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
+    
+    <!-- CSS Estilos -->
+    <link rel="stylesheet" href="index.css">
+    
+    <!-- Lucide Icons -->
+    <script src="https://unpkg.com/lucide@latest"></script>
+    
+    <!-- Chart.js -->
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+</head>
+<body>
+    <div class="app-container">
+        <!-- Sidebar lateral -->
+        <aside class="sidebar" id="sidebar">
+            <div class="sidebar-header">
+                <div class="logo-container">
+                    <div class="logo-icon">
+                        <i data-lucide="sprout"></i>
+                    </div>
+                    <div class="logo-text">
+                        <span class="brand-name">Vitta Horta</span>
+                        <span class="brand-subtitle">Passo Fundo / RS</span>
+                    </div>
+                </div>
+                <button class="close-sidebar-btn" id="closeSidebarBtn">
+                    <i data-lucide="x"></i>
+                </button>
+            </div>
+            
+            <nav class="sidebar-menu">
+                <a href="#dashboard" class="menu-item active" data-tab="dashboard">
+                    <i data-lucide="layout-dashboard"></i>
+                    <span>Dashboard</span>
+                </a>
+                <a href="#pedidos" class="menu-item" data-tab="pedidos">
+                    <i data-lucide="shopping-basket"></i>
+                    <span>Pedidos da Semana</span>
+                </a>
+                <a href="#producao" class="menu-item" data-tab="producao">
+                    <i data-lucide="chef-hat"></i>
+                    <span>Mapa de Produção</span>
+                </a>
+                <a href="#compras" class="menu-item" data-tab="compras">
+                    <i data-lucide="shopping-cart"></i>
+                    <span>Lista de Compras</span>
+                </a>
+                <a href="#produtos" class="menu-item" data-tab="produtos">
+                    <i data-lucide="package"></i>
+                    <span>Cadastro de Produtos</span>
+                </a>
+                <a href="#fichatecnica" class="menu-item" data-tab="fichatecnica">
+                    <i data-lucide="clipboard-list"></i>
+                    <span>Fichas Técnicas</span>
+                </a>
+                <a href="#frete" class="menu-item" data-tab="frete">
+                    <i data-lucide="truck"></i>
+                    <span>Calculadora de Frete</span>
+                </a>
+                <a href="#whatsapp" class="menu-item" data-tab="whatsapp">
+                    <i data-lucide="message-square"></i>
+                    <span>Resumo WhatsApp</span>
+                </a>
+            </nav>
+            
+            <div class="sidebar-footer">
+                <div class="operation-info">
+                    <div class="info-dot active"></div>
+                    <div class="info-text">
+                        <span>Status da Operação</span>
+                        <strong>Fechamento Sexta-Feira</strong>
+                    </div>
+                </div>
+            </div>
+        </aside>
+
+        <!-- Conteúdo Principal -->
+        <main class="main-content">
+            <!-- Topbar / Cabeçalho -->
+            <header class="topbar">
+                <div class="topbar-left">
+                    <button class="menu-toggle-btn" id="menuToggleBtn">
+                        <i data-lucide="menu"></i>
+                    </button>
+                    <h1 class="page-title" id="pageTitle">Dashboard</h1>
+                </div>
+                
+                <div class="topbar-right">
+                    <div class="quick-stats-pill">
+                        <span class="pill-label">Produção:</span>
+                        <span class="pill-value" id="quickStatsProd">Sábado</span>
+                    </div>
+                    <div class="quick-stats-pill">
+                        <span class="pill-label">Entregas:</span>
+                        <span class="pill-value" id="quickStatsDeliv">Domingo</span>
+                    </div>
+                    <button class="theme-toggle" id="themeToggleBtn" title="Alternar Tema">
+                        <i data-lucide="moon" id="themeIcon"></i>
+                    </button>
+                </div>
+            </header>
+
+            <!-- Container das Telas (Tabs) -->
+            <div class="content-body">
+                
+                <!-- 1. DASHBOARD -->
+                <section id="dashboard-tab" class="tab-content active">
+                    <div class="kpi-grid">
+                        <div class="kpi-card">
+                            <div class="kpi-icon color-primary">
+                                <i data-lucide="dollar-sign"></i>
+                            </div>
+                            <div class="kpi-info">
+                                <span class="kpi-title">Faturamento Semanal</span>
+                                <h3 class="kpi-value" id="kpiFaturamento">R$ 0,00</h3>
+                                <span class="kpi-subtext" id="kpiFreteIncluso">Incluindo R$ 0,00 em fretes</span>
+                            </div>
+                        </div>
+                        <div class="kpi-card">
+                            <div class="kpi-icon color-warning">
+                                <i data-lucide="trending-up"></i>
+                            </div>
+                            <div class="kpi-info">
+                                <span class="kpi-title">Lucro Líquido Est.</span>
+                                <h3 class="kpi-value" id="kpiLucro">R$ 0,00</h3>
+                                <span class="kpi-subtext" id="kpiMargem">Margem Est.: 0%</span>
+                            </div>
+                        </div>
+                        <div class="kpi-card">
+                            <div class="kpi-icon color-info">
+                                <i data-lucide="shopping-bag"></i>
+                            </div>
+                            <div class="kpi-info">
+                                <span class="kpi-title">Total de Pedidos</span>
+                                <h3 class="kpi-value" id="kpiTotalPedidos">0</h3>
+                                <span class="kpi-subtext" id="kpiStatusPedidos">0 pendentes / 0 finalizados</span>
+                            </div>
+                        </div>
+                        <div class="kpi-card">
+                            <div class="kpi-icon color-danger">
+                                <i data-lucide="percent"></i>
+                            </div>
+                            <div class="kpi-info">
+                                <span class="kpi-title">Ticket Médio</span>
+                                <h3 class="kpi-value" id="kpiTicketMedio">R$ 0,00</h3>
+                                <span class="kpi-subtext">Média por cliente</span>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="dashboard-charts-grid">
+                        <div class="chart-card card-large">
+                            <div class="card-header">
+                                <h3>Resumo Financeiro da Semana</h3>
+                                <span class="card-subtitle">Comparativo de Receitas, Custos Fixos e Variáveis</span>
+                            </div>
+                            <div class="chart-wrapper">
+                                <canvas id="financeChart"></canvas>
+                            </div>
+                        </div>
+                        <div class="chart-card">
+                            <div class="card-header">
+                                <h3>Vendas por Categoria</h3>
+                                <span class="card-subtitle">Produtos mais vendidos</span>
+                            </div>
+                            <div class="chart-wrapper">
+                                <canvas id="categoryChart"></canvas>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="dashboard-details-grid">
+                        <div class="details-card">
+                            <div class="card-header">
+                                <h3>Resumo do Resultado Financeiro</h3>
+                            </div>
+                            <div class="card-body">
+                                <table class="financial-summary-table">
+                                    <tbody>
+                                        <tr>
+                                            <td><span class="bullet faturamento"></span> Receita de Vendas (Produtos)</td>
+                                            <td class="text-right font-medium" id="lblReceitaProdutos">R$ 0,00</td>
+                                        </tr>
+                                        <tr>
+                                            <td><span class="bullet frete"></span> Receita de Entregas (Fretes)</td>
+                                            <td class="text-right font-medium" id="lblReceitaFrete">R$ 0,00</td>
+                                        </tr>
+                                        <tr class="highlight-row">
+                                            <td>Faturamento Bruto Total</td>
+                                            <td class="text-right font-bold" id="lblFaturamentoBruto">R$ 0,00</td>
+                                        </tr>
+                                        <tr>
+                                            <td><span class="bullet custo-var"></span> Custos Variáveis (Matéria-prima & Embalagens)</td>
+                                            <td class="text-right font-medium text-danger" id="lblCustosVariaveis">- R$ 0,00</td>
+                                        </tr>
+                                        <tr>
+                                            <td><span class="bullet custo-fix"></span> Custos Fixos Operacionais (Energia, Gás, etc)</td>
+                                            <td class="text-right font-medium text-danger flex-align-center justify-end">
+                                                <button class="btn-icon-sm" id="btnEditCustosFixos" title="Editar custos fixos" type="button">
+                                                    <i data-lucide="edit-3"></i>
+                                                </button>
+                                                <span id="lblCustosFixos"> - R$ 150,00</span>
+                                            </td>
+                                        </tr>
+                                        <tr class="highlight-row result-row">
+                                            <td>Resultado Líquido Estimado</td>
+                                            <td class="text-right font-bold text-success" id="lblResultadoLiquido">R$ 0,00</td>
+                                        </tr>
+                                    </tbody>
+                                </table>
+                            </div>
+                        </div>
+                        <div class="details-card">
+                            <div class="card-header">
+                                <h3>Calendário da Operação</h3>
+                            </div>
+                            <div class="card-body">
+                                <div class="timeline">
+                                    <div class="timeline-item">
+                                        <div class="timeline-day">Seg-Qui</div>
+                                        <div class="timeline-content">
+                                            <h4>Captação de Pedidos</h4>
+                                            <p>Registro de novos pedidos no sistema e atendimento aos clientes.</p>
+                                        </div>
+                                    </div>
+                                    <div class="timeline-item active">
+                                        <div class="timeline-day">Sexta</div>
+                                        <div class="timeline-content">
+                                            <h4>Fechamento & Compras</h4>
+                                            <p>Fechamento da grade semanal, geração da lista de compras e aquisição dos insumos frescos.</p>
+                                        </div>
+                                    </div>
+                                    <div class="timeline-item">
+                                        <div class="timeline-day">Sábado</div>
+                                        <div class="timeline-content">
+                                            <h4>Produção & Higienização</h4>
+                                            <p>Processamento, pesagem, higienização, embalagem e selagem dos produtos.</p>
+                                        </div>
+                                    </div>
+                                    <div class="timeline-item">
+                                        <div class="timeline-day">Domingo</div>
+                                        <div class="timeline-content">
+                                            <h4>Entregas & Retiradas</h4>
+                                            <p>Logística de entrega nas rotas de Passo Fundo e controle de retiradas.</p>
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </section>
+
+                <!-- 2. PEDIDOS DA SEMANA -->
+                <section id="pedidos-tab" class="tab-content">
+                    <div class="actions-bar">
+                        <div class="search-box">
+                            <i data-lucide="search"></i>
+                            <input type="text" id="searchOrdersInput" placeholder="Buscar pedido por cliente...">
+                        </div>
+                        <div class="filter-actions">
+                            <select id="filterOrderStatus">
+                                <option value="all">Todos os Status</option>
+                                <option value="Pendente">Pendente</option>
+                                <option value="Produzido">Produzido</option>
+                                <option value="Entregue">Entregue</option>
+                            </select>
+                            <button class="btn btn-primary" id="btnNewOrder">
+                                <i data-lucide="plus"></i> Novo Pedido
+                            </button>
+                        </div>
+                    </div>
+
+                    <div class="table-container">
+                        <table class="data-table" id="ordersTable">
+                            <thead>
+                                <tr>
+                                    <th>Cliente</th>
+                                    <th>Data Pedido</th>
+                                    <th>Data Entrega</th>
+                                    <th>Itens Pedidos</th>
+                                    <th>Total Prod.</th>
+                                    <th>Frete</th>
+                                    <th>Total Pedido</th>
+                                    <th>Status</th>
+                                    <th>Ações</th>
+                                </tr>
+                            </thead>
+                            <tbody id="ordersTableBody">
+                                <!-- Preenchido dinamicamente via JS -->
+                            </tbody>
+                        </table>
+                    </div>
+                </section>
+
+                <!-- 3. MAPA DE PRODUÇÃO -->
+                <section id="producao-tab" class="tab-content">
+                    <div class="info-alert">
+                        <i data-lucide="info"></i>
+                        <p>O <strong>Mapa de Produção</strong> consolida todos os pedidos da semana atual para que você saiba exatamente o que processar no <strong>Sábado</strong>. O peso líquido total considera o peso de cada pacote e as perdas de processamento.</p>
+                    </div>
+
+                    <div class="production-grid">
+                        <div class="details-card card-large">
+                            <div class="card-header">
+                                <h3>Painel de Processamento & Embalagem</h3>
+                                <button class="btn btn-secondary btn-sm" id="btnPrintProduction">
+                                    <i data-lucide="printer"></i> Imprimir Mapa
+                                </button>
+                            </div>
+                            <div class="card-body">
+                                <table class="data-table">
+                                    <thead>
+                                        <tr>
+                                            <th>Produto</th>
+                                            <th>Tamanho Pacote</th>
+                                            <th class="text-center">Qtd. Pacotes a Produzir</th>
+                                            <th class="text-center">Peso Líquido Total (Pronto)</th>
+                                            <th class="text-center">Perda Média Est. (Cascas/Refugo)</th>
+                                            <th class="text-center">Peso Bruto Necessário</th>
+                                        </tr>
+                                    </thead>
+                                    <tbody id="productionTableBody">
+                                        <!-- Preenchido dinamicamente via JS -->
+                                    </tbody>
+                                </table>
+                            </div>
+                        </div>
+
+                        <div class="details-card">
+                            <div class="card-header">
+                                <h3>Separação / Checklist de Entrega</h3>
+                            </div>
+                            <div class="card-body">
+                                <div class="checklist-container" id="productionChecklist">
+                                    <!-- Preenchido dinamicamente via JS -->
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </section>
+
+                <!-- 4. LISTA DE COMPRAS -->
+                <section id="compras-tab" class="tab-content">
+                    <div class="actions-bar justify-between">
+                        <div class="info-text-box">
+                            <p>Lista gerada com base nos pedidos da semana, considerando o <strong>fator de rendimento (correção)</strong> das fichas técnicas.</p>
+                        </div>
+                        <div class="filter-actions">
+                            <button class="btn btn-secondary" id="btnCopyShoppingList">
+                                <i data-lucide="copy"></i> Copiar Lista
+                            </button>
+                        </div>
+                    </div>
+
+                    <div class="shopping-list-grid">
+                        <div class="details-card card-large">
+                            <div class="card-header">
+                                <h3>Insumos Brutos para Comprar</h3>
+                            </div>
+                            <div class="card-body">
+                                <table class="data-table">
+                                    <thead>
+                                        <tr>
+                                            <th>Item Bruto</th>
+                                            <th>Categoria</th>
+                                            <th class="text-right">Quantidade Necessária</th>
+                                            <th class="text-right">Custo Unit. Estimado</th>
+                                            <th class="text-right">Custo Total</th>
+                                        </tr>
+                                    </thead>
+                                    <tbody id="shoppingListTableBody">
+                                        <!-- Preenchido dinamicamente via JS -->
+                                    </tbody>
+                                </table>
+                            </div>
+                        </div>
+
+                        <div class="details-card">
+                            <div class="card-header">
+                                <h3>Resumo de Embalagens e Insumos</h3>
+                            </div>
+                            <div class="card-body">
+                                <table class="data-table">
+                                    <thead>
+                                        <tr>
+                                            <th>Embalagem / Insumo</th>
+                                            <th class="text-center">Qtd Necessária</th>
+                                            <th class="text-right">Custo Total</th>
+                                        </tr>
+                                    </thead>
+                                    <tbody id="packagingListTableBody">
+                                        <!-- Preenchido dinamicamente via JS -->
+                                    </tbody>
+                                </table>
+                                <div class="shopping-total-box" id="shoppingTotalCostBox">
+                                    <span>Investimento Total Insumos:</span>
+                                    <strong id="shoppingTotalCost">R$ 0,00</strong>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </section>
+
+                <!-- 5. CADASTRO DE PRODUTOS -->
+                <section id="produtos-tab" class="tab-content">
+                    <div class="actions-bar">
+                        <div class="search-box">
+                            <i data-lucide="search"></i>
+                            <input type="text" id="searchProductsInput" placeholder="Buscar produto...">
+                        </div>
+                        <button class="btn btn-primary" id="btnNewProduct">
+                            <i data-lucide="plus"></i> Cadastrar Produto
+                        </button>
+                    </div>
+
+                    <div class="table-container">
+                        <table class="data-table" id="productsTable">
+                            <thead>
+                                <tr>
+                                    <th>Nome do Produto</th>
+                                    <th>Categoria</th>
+                                    <th class="text-right">Preço de Venda</th>
+                                    <th class="text-right">Custo Matéria-Prima</th>
+                                    <th class="text-right">Custo Embalagem</th>
+                                    <th class="text-right">Custo Total</th>
+                                    <th class="text-center">Tamanho Pacote</th>
+                                    <th class="text-center">Rendimento (Fator)</th>
+                                    <th>Ações</th>
+                                </tr>
+                            </thead>
+                            <tbody id="productsTableBody">
+                                <!-- Preenchido dinamicamente via JS -->
+                            </tbody>
+                        </table>
+                    </div>
+                </section>
+
+                <!-- 6. FICHAS TÉCNICAS -->
+                <section id="fichatecnica-tab" class="tab-content">
+                    <div class="recipe-layout">
+                        <!-- Lista de produtos à esquerda -->
+                        <div class="recipe-sidebar">
+                            <h3>Produtos Vitta</h3>
+                            <div class="recipe-list" id="recipeProductsList">
+                                <!-- Preenchido dinamicamente via JS -->
+                            </div>
+                        </div>
+
+                        <!-- Detalhes da Ficha Técnica selecionada à direita -->
+                        <div class="recipe-detail-card" id="recipeDetailCard">
+                            <div class="empty-state">
+                                <i data-lucide="clipboard-list"></i>
+                                <p>Selecione um produto ao lado para visualizar a Ficha Técnica e Análise de Margem.</p>
+                            </div>
+                        </div>
+                    </div>
+                </section>
+
+                <!-- 7. CALCULADORA DE FRETE -->
+                <section id="frete-tab" class="tab-content">
+                    <div class="freight-layout">
+                        <div class="details-card">
+                            <div class="card-header">
+                                <h3>Simulador de Frete</h3>
+                            </div>
+                            <div class="card-body">
+                                <div class="form-group">
+                                    <label for="freteSimulateBairro">Selecione o Bairro em Passo Fundo:</label>
+                                    <select id="freteSimulateBairro" class="form-control">
+                                        <!-- Preenchido via JS -->
+                                    </select>
+                                </div>
+                                <div class="freight-calculator-result" id="freightCalcResult">
+                                    <div class="freight-value">R$ 0,00</div>
+                                    <div class="freight-desc">Selecione um bairro acima para ver o frete de entrega.</div>
+                                </div>
+                            </div>
+                        </div>
+
+                        <div class="details-card card-large">
+                            <div class="card-header">
+                                <h3>Valores de Entrega por Bairro</h3>
+                                <button class="btn btn-secondary btn-sm" id="btnNewFreight">
+                                    <i data-lucide="plus"></i> Adicionar Bairro
+                                </button>
+                            </div>
+                            <div class="card-body">
+                                <table class="data-table">
+                                    <thead>
+                                        <tr>
+                                            <th>Bairro</th>
+                                            <th class="text-right">Valor da Entrega</th>
+                                            <th>Observações</th>
+                                            <th class="text-center">Ações</th>
+                                        </tr>
+                                    </thead>
+                                    <tbody id="freightTableBody">
+                                        <!-- Preenchido via JS -->
+                                    </tbody>
+                                </table>
+                            </div>
+                        </div>
+                    </div>
+                </section>
+
+                <!-- 8. RESUMO WHATSAPP -->
+                <section id="whatsapp-tab" class="tab-content">
+                    <div class="whatsapp-layout">
+                        <div class="details-card">
+                            <div class="card-header">
+                                <h3>Selecione o Pedido do Cliente</h3>
+                            </div>
+                            <div class="card-body">
+                                <div class="form-group">
+                                    <label for="whatsappOrderSelect">Escolha o Pedido Ativo:</label>
+                                    <select id="whatsappOrderSelect" class="form-control">
+                                        <option value="">Selecione um pedido...</option>
+                                        <!-- Preenchido via JS -->
+                                    </select>
+                                </div>
+                                <div class="order-quick-details" id="whatsappOrderDetails">
+                                    <p class="text-muted">Nenhum pedido selecionado.</p>
+                                </div>
+                            </div>
+                        </div>
+
+                        <div class="details-card card-large">
+                            <div class="card-header">
+                                <h3>Mensagem de Confirmação & Cobrança</h3>
+                                <button class="btn btn-primary btn-sm" id="btnCopyWhatsAppMsg" disabled>
+                                    <i data-lucide="copy"></i> Copiar Mensagem
+                                </button>
+                            </div>
+                            <div class="card-body">
+                                <div class="whatsapp-preview-container">
+                                    <div class="whatsapp-header">
+                                        <div class="wa-avatar">VH</div>
+                                        <div class="wa-info">
+                                            <span class="wa-name">Vitta Horta</span>
+                                            <span class="wa-status">Online</span>
+                                        </div>
+                                    </div>
+                                    <div class="whatsapp-chat-body">
+                                        <div class="wa-message-bubble" id="whatsappMessageBubble">
+                                            Selecione um pedido à esquerda para gerar a mensagem de confirmação automática.
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </section>
+
+            </div>
+        </main>
+    </div>
+
+    <!-- ==================== MODAIS ==================== -->
+
+    <!-- Modal Custos Fixos -->
+    <div class="modal" id="custosFixosModal">
+        <div class="modal-content modal-sm">
+            <div class="modal-header">
+                <h3>Editar Custos Fixos</h3>
+                <button class="modal-close-btn" id="closeCustosFixosModal" type="button"><i data-lucide="x"></i></button>
+            </div>
+            <div class="modal-body">
+                <form id="custosFixosForm">
+                    <div class="form-group">
+                        <label for="inputCustoFixoSabor">Custos Fixos Estimados (Gás, Energia, Água, etc.) por Semana:</label>
+                        <input type="number" id="inputCustoFixoSabor" class="form-control" min="0" step="1" required>
+                    </div>
+                    <button type="submit" class="btn btn-primary w-full">Salvar Custos</button>
+                </form>
+            </div>
+        </div>
+    </div>
+
+    <!-- Modal Novo/Editar Produto -->
+    <div class="modal" id="productModal">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h3 id="productModalTitle">Cadastrar Novo Produto</h3>
+                <button class="modal-close-btn" id="closeProductModal" type="button"><i data-lucide="x"></i></button>
+            </div>
+            <div class="modal-body">
+                <form id="productForm">
+                    <input type="hidden" id="productFormIndex">
+                    <div class="form-grid">
+                        <div class="form-group span-2">
+                            <label for="prodName">Nome do Produto *</label>
+                            <input type="text" id="prodName" class="form-control" placeholder="Ex: Batata temperada" required>
+                        </div>
+                        <div class="form-group">
+                            <label for="prodCategory">Categoria *</label>
+                            <select id="prodCategory" class="form-control" required>
+                                <option value="Legumes">Legumes</option>
+                                <option value="Folhas">Folhas</option>
+                                <option value="Mixes">Mixes</option>
+                                <option value="Tubérculos">Tubérculos</option>
+                            </select>
+                        </div>
+                        <div class="form-group">
+                            <label for="prodWeight">Tamanho Pacote (g) *</label>
+                            <input type="number" id="prodWeight" class="form-control" placeholder="Ex: 400" min="1" required>
+                        </div>
+                        <div class="form-group">
+                            <label for="prodSalePrice">Preço de Venda (R$) *</label>
+                            <input type="number" id="prodSalePrice" class="form-control" placeholder="10.00" min="0.01" step="0.01" required>
+                        </div>
+                        <div class="form-group">
+                            <label for="prodIngredientCost">Custo do Insumo (R$/kg) *</label>
+                            <input type="number" id="prodIngredientCost" class="form-control" placeholder="3.50" min="0" step="0.01" required>
+                        </div>
+                        <div class="form-group">
+                            <label for="prodPackagingCost">Custo Embalagem (R$/unid) *</label>
+                            <input type="number" id="prodPackagingCost" class="form-control" placeholder="0.80" min="0" step="0.01" required>
+                        </div>
+                        <div class="form-group">
+                            <label for="prodYieldFactor">Fator de Correção (Rendimento) *</label>
+                            <input type="number" id="prodYieldFactor" class="form-control" placeholder="1.15" min="1.00" step="0.01" required>
+                            <small class="help-text">1.00 = sem perda. Ex: 1.15 significa 15% de perda (cascas/pontas).</small>
+                        </div>
+                    </div>
+                    <div class="modal-footer">
+                        <button type="button" class="btn btn-secondary" id="btnCancelProduct">Cancelar</button>
+                        <button type="submit" class="btn btn-primary" id="btnSaveProduct">Salvar Produto</button>
+                    </div>
+                </form>
+            </div>
+        </div>
+    </div>
+
+    <!-- Modal Novo/Editar Bairro (Frete) -->
+    <div class="modal" id="freightModal">
+        <div class="modal-content modal-sm">
+            <div class="modal-header">
+                <h3 id="freightModalTitle">Adicionar Bairro</h3>
+                <button class="modal-close-btn" id="closeFreightModal" type="button"><i data-lucide="x"></i></button>
+            </div>
+            <div class="modal-body">
+                <form id="freightForm">
+                    <input type="hidden" id="freightFormIndex">
+                    <div class="form-group">
+                        <label for="freightBairroName">Nome do Bairro *</label>
+                        <input type="text" id="freightBairroName" class="form-control" placeholder="Ex: Centro" required>
+                    </div>
+                    <div class="form-group">
+                        <label for="freightValue">Taxa de Entrega (R$) *</label>
+                        <input type="number" id="freightValue" class="form-control" placeholder="7.00" min="0" step="0.01" required>
+                    </div>
+                    <div class="form-group">
+                        <label for="freightObs">Observações</label>
+                        <input type="text" id="freightObs" class="form-control" placeholder="Ex: Apenas domingos à tarde">
+                    </div>
+                    <button type="submit" class="btn btn-primary w-full" id="btnSaveFreight">Salvar Taxa</button>
+                </form>
+            </div>
+        </div>
+    </div>
+
+    <!-- Modal Novo/Editar Pedido -->
+    <div class="modal" id="orderModal">
+        <div class="modal-content modal-lg">
+            <div class="modal-header">
+                <h3 id="orderModalTitle">Novo Pedido da Semana</h3>
+                <button class="modal-close-btn" id="closeOrderModal" type="button"><i data-lucide="x"></i></button>
+            </div>
+            <div class="modal-body">
+                <form id="orderForm">
+                    <input type="hidden" id="orderFormIndex">
+                    
+                    <div class="form-grid">
+                        <div class="form-group span-2">
+                            <label for="ordClientName">Nome do Cliente *</label>
+                            <input type="text" id="ordClientName" class="form-control" placeholder="Nome Completo" required>
+                        </div>
+                        <div class="form-group">
+                            <label for="ordPhone">WhatsApp *</label>
+                            <input type="text" id="ordPhone" class="form-control" placeholder="Ex: 54 99999-9999" required>
+                        </div>
+                        
+                        <div class="form-group span-2">
+                            <label for="ordAddress">Endereço de Entrega (ou 'Retirada') *</label>
+                            <input type="text" id="ordAddress" class="form-control" placeholder="Rua, Número, Apto (ou digitar Retirada)" required>
+                        </div>
+                        <div class="form-group">
+                            <label for="ordBairro">Bairro / Rota de Entrega *</label>
+                            <select id="ordBairro" class="form-control" required>
+                                <!-- Preenchido dinamicamente via JS -->
+                            </select>
+                        </div>
+                        
+                        <div class="form-group">
+                            <label for="ordDeliveryDate">Data da Entrega *</label>
+                            <input type="date" id="ordDeliveryDate" class="form-control" required>
+                        </div>
+                        <div class="form-group">
+                            <label for="ordPaymentMethod">Forma de Pagamento *</label>
+                            <select id="ordPaymentMethod" class="form-control" required>
+                                <option value="Pix">Pix</option>
+                                <option value="Dinheiro">Dinheiro</option>
+                                <option value="Cartão de Crédito">Cartão de Crédito</option>
+                                <option value="Cartão de Débito">Cartão de Débito</option>
+                            </select>
+                        </div>
+                        <div class="form-group">
+                            <label for="ordStatus">Status *</label>
+                            <select id="ordStatus" class="form-control" required>
+                                <option value="Pendente">Pendente</option>
+                                <option value="Produzido">Produzido</option>
+                                <option value="Entregue">Entregue</option>
+                            </select>
+                        </div>
+                    </div>
+
+                    <div class="order-items-section">
+                        <div class="items-header">
+                            <h4>Itens do Pedido *</h4>
+                            <button type="button" class="btn btn-secondary btn-sm" id="btnAddOrderItem">
+                                <i data-lucide="plus"></i> Adicionar Item
+                            </button>
+                        </div>
+                        
+                        <div class="order-items-list" id="orderItemsList">
+                            <!-- Preenchido dinamicamente por JS -->
+                        </div>
+                    </div>
+
+                    <div class="order-summary-box">
+                        <div class="summary-line">
+                            <span>Subtotal Itens:</span>
+                            <span id="orderSubtotal">R$ 0,00</span>
+                        </div>
+                        <div class="summary-line">
+                            <span>Frete:</span>
+                            <span id="orderFreightTotal">R$ 0,00</span>
+                        </div>
+                        <div class="summary-line grand-total">
+                            <span>Total Geral:</span>
+                            <span id="orderGrandTotal">R$ 0,00</span>
+                        </div>
+                    </div>
+
+                    <div class="form-group">
+                        <label for="ordObs">Observações do Pedido</label>
+                        <textarea id="ordObs" class="form-control text-area-sm" placeholder="Ex: Cortar cebolas mais grossas, entregar após as 14h"></textarea>
+                    </div>
+
+                    <div class="modal-footer">
+                        <button type="button" class="btn btn-secondary" id="btnCancelOrder">Cancelar</button>
+                        <button type="submit" class="btn btn-primary" id="btnSaveOrder">Salvar Pedido</button>
+                    </div>
+                </form>
+            </div>
+        </div>
+    </div>
+
+    <!-- Scripts do Sistema -->
+    <script src="app.js"></script>
+</body>
+</html>
